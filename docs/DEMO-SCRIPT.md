@@ -26,9 +26,3 @@ Speak slowly; the pauses are the point.
 3. Record at 30 fps, no music (third-party music is not allowed), captions optional but helpful — the challenge judges may watch muted.
 4. Upload **public** to YouTube, title: `Pact — consent for the open agentic web (Open Agentic Web Challenge)`.
 5. Paste the link into the Devpost form. Do not upload the video from a channel that is not yours.
-
-## Korean notes for 재현님
-
-- 위 스크립트를 그대로 읽지 않아도 됩니다. 숫자(회원번호·처방번호)와 "무엇이 전송되고 무엇이 남는지"만 정확히 말하면 됩니다.
-- 33초짜리 `assets/pact-demo.webm`은 무음 화면녹화입니다. 이걸 틀어놓고 두 번에 나눠 녹음해도 되고, `serve.py --cross-origin`으로 띄운 화면을 직접 천천히 조작하며 말해도 됩니다.
-- 영상에는 실명·근무지·가족 정보를 넣지 마세요. 화면에 나오는 "Avery Chen"은 데모용 가짜 이름입니다.
