@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northgate Pharmacy — Marrow Point</title>
+<style>
+  :root{--ink:#17201d;--muted:#5b6a64;--line:#dfe6e2;--paper:#fbfaf7;--accent:#0f6b52;--warn:#8a4b12}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+  header{border-bottom:1px solid var(--line);background:#fff}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{font-weight:650;letter-spacing:-.01em;font-size:19px}
+  .brand span{color:var(--accent)}
+  nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:14px}
+  main{padding:40px 0 64px}
+  h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:0 0 12px;font-weight:660}
+  .lede{color:var(--muted);max-width:56ch;margin:0 0 28px}
+  .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .card h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+  .card p{margin:0 0 8px}
+  .row{display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding:9px 0;font-size:15px}
+  .row:first-of-type{border-top:0}
+  .muted{color:var(--muted)}
+  .agent{border-left:3px solid var(--accent);background:#f2f7f4;padding:14px 16px;border-radius:0 10px 10px 0;margin-top:26px;font-size:14.5px}
+  code{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#eef2f0;padding:1px 5px;border-radius:5px}
+  a{color:var(--accent)}
+  @media (max-width:720px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">Northgate <span>Pharmacy</span></div>
+<nav><a href="./">Storefront</a><a href="./agent-manifest.json">Agent manifest</a><a href="../">Pact Desk</a></nav></div></header>
+<main class="wrap">
+  <h1>Prescriptions, without the queue.</h1>
+  <p class="lede">A neighbourhood pharmacy in Marrow Point. We fill prescriptions, answer questions about a refill, and hand orders to a courier when you would rather not come in.</p>
+  <div class="grid">
+    <section class="card">
+      <h2>Opening hours</h2>
+      <div class="row"><span>Monday – Friday</span><span>08:30 – 19:00</span></div>
+      <div class="row"><span>Saturday</span><span>09:00 – 13:00</span></div>
+      <div class="row"><span>Sunday</span><span class="muted">Closed</span></div>
+      <div class="row"><span>Telephone</span><span>+1 555 0110</span></div>
+    </section>
+    <section class="card">
+      <h2>This site is agentic</h2>
+      <p>It publishes its own agent network as data, here:</p>
+      <p><a href="./agent-manifest.json">agent-manifest.json</a></p>
+      <p class="muted">Any agent site can ask this desk about a refill, with your approval, and the answer is computed here — on this origin, from the record on file. This desk never learns your address.</p>
+    </section>
+  </div>
+  <div class="agent">
+    <strong>What this desk declares before anyone calls it.</strong>
+    It answers one thing: the status of a prescription you already have on file. It asks for a member number and a prescription number, and nothing else. It does not want your medication name, your address, or your phone — and its bridge refuses them if a caller sends them anyway.
+    <a href="./agent-manifest.json">Read the declaration</a>.
+  </div>
+</main>
+</body>
+</html>

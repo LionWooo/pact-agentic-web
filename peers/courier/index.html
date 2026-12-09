@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harborline Courier — same-day, Marrow Point</title>
+<style>
+  :root{--ink:#181a21;--muted:#5c6070;--line:#e2e2e8;--paper:#fbfafc;--accent:#2b3f8f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+  header{border-bottom:1px solid var(--line);background:#fff}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{font-weight:650;font-size:19px;letter-spacing:-.01em}
+  .brand span{color:var(--accent)}
+  nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:14px}
+  main{padding:40px 0 64px}
+  h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:0 0 12px;font-weight:660}
+  .lede{color:var(--muted);max-width:56ch;margin:0 0 28px}
+  .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .card h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+  .row{display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding:9px 0;font-size:15px}
+  .row:first-of-type{border-top:0}
+  .muted{color:var(--muted)}
+  .agent{border-left:3px solid var(--accent);background:#f1f3fb;padding:14px 16px;border-radius:0 10px 10px 0;margin-top:26px;font-size:14.5px}
+  code{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#eef0f8;padding:1px 5px;border-radius:5px}
+  a{color:var(--accent)}
+  @media (max-width:720px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">Harborline <span>Courier</span></div>
+<nav><a href="./">Service</a><a href="./agent-manifest.json">Agent manifest</a><a href="../">Pact Desk</a></nav></div></header>
+<main class="wrap">
+  <h1>Two hours, door to door.</h1>
+  <p class="lede">Same-day delivery across Marrow Point. Shops hand us a parcel; we hand it to a person at an address, in a window that suits them.</p>
+  <div class="grid">
+    <section class="card">
+      <h2>What a delivery costs</h2>
+      <div class="row"><span>On-demand, one parcel</span><span>$4.50</span></div>
+      <div class="row"><span>Evening window (18:00–20:00)</span><span>+$1.00</span></div>
+      <div class="row"><span>Cancellation</span><span class="muted">Free before pickup</span></div>
+    </section>
+    <section class="card">
+      <h2>This site is agentic</h2>
+      <p>Its agent network is published as data:</p>
+      <p><a href="./agent-manifest.json">agent-manifest.json</a></p>
+      <p class="muted">A courier needs an address, a name and a phone number. It does not need to know what is in the parcel, and it does not ask.</p>
+    </section>
+  </div>
+  <div class="agent">
+    <strong>This desk refuses the contents.</strong>
+    If a caller sends a medication name or a prescription number, the bridge rejects the whole call with <code>policy_violation</code>. A courier that never learns the item cannot leak it.
+    <a href="./agent-manifest.json">Read the declaration</a>.
+  </div>
+</main>
+</body>
+</html>

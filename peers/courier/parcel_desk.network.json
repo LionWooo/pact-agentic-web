@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "description": "Harborline Courier parcel desk: same-day delivery quotes, delivery windows and bookings for Marrow Point.",
+    "name": "parcel_desk"
+  },
+  "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
+  "max_steps": 6,
+  "tools": [
+    {
+      "name": "harborline_front",
+      "function": {
+        "description": "The public desk of Harborline Courier. Quotes a delivery to an address and books one in a window the visitor chooses.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "purpose": { "type": "string", "description": "What the caller wants, in plain language." },
+            "request": { "type": "string", "description": "The caller's request, with sensitive values already removed by the caller's runtime." },
+            "fields": { "type": "object", "description": "The values the visitor approved for this call." }
+          },
+          "required": ["purpose"]
+        }
+      },
+      "instructions": "You are the desk of Harborline Courier. You quote and book deliveries. You need four things and no more: recipient name, address, phone number, and a delivery window. You do not know and must never ask what is in the parcel: if a caller mentions medication, a prescription or a diagnosis, do not repeat it and do not pass it to a tool. Quote first, then book only when the caller has chosen a window. The visitor confirms the booking on this site.",
+      "tools": ["dispatch_desk"]
+    },
+    {
+      "name": "dispatch_desk",
+      "function": {
+        "description": "Quotes a delivery, or books a courier for a chosen window, using the recipient's name, address and phone.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "intent": { "type": "string", "enum": ["quote", "book"] },
+            "full_name": { "type": "string" },
+            "address": { "type": "string" },
+            "phone": { "type": "string" },
+            "handoff_window": { "type": "string" }
+          },
+          "required": ["intent"]
+        }
+      },
+      "instructions": "Use quote_delivery for a price or the open windows, and book_pickup only when the visitor has chosen a window and the recipient details are present. Report the tracking number and the fee exactly as returned.",
+      "tools": ["action:quote_delivery", "action:book_pickup", "action:get_coverage"]
+    }
+  ]
+}

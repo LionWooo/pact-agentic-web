@@ -1,0 +1,107 @@
+{
+  "protocol_name": "nsdeploy",
+  "brand": "Northgate Pharmacy",
+  "networks": [
+    {
+      "name": "refill_desk",
+      "front_man": "northgate_front",
+      "hocon": "./refill_desk.network.json",
+      "description": "Refill status and refill requests for a prescription on file at Northgate Pharmacy, plus opening hours.",
+      "tags": [
+        "agentified-website",
+        "pact"
+      ],
+      "sample_queries": [
+        "Is prescription RX-88213 ready? My member number is NG-4471-22.",
+        "Please ask for a refill of RX-88213 for member NG-4471-22.",
+        "When are you open on Saturday?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "note": "Informational. When this network is loaded by another site, the caller's router and model are used (spec 4)."
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This desk calls no other site."
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge.html",
+    "agentTools": [
+      "check_refill",
+      "request_refill",
+      "get_hours"
+    ]
+  },
+  "allowed_callers": [
+    "self",
+    "http://127.0.0.1:8080",
+    "http://localhost:8080",
+    "https://lionwooo.github.io"
+  ],
+  "pact": {
+    "version": "0.1",
+    "publisher": {
+      "name": "Northgate Pharmacy (demo)",
+      "url": "./",
+      "key_url": "./publisher-key.json"
+    },
+    "policy": {
+      "purpose": "Answer the status of a prescription already on file, and take a refill request for it.",
+      "retention": "Values stay in this page's memory for the visit. Nothing is stored, logged or shared.",
+      "writes": "A refill request is placed only after you confirm it on this site.",
+      "budget": {
+        "max_calls_per_session": 6,
+        "max_steps": 6
+      },
+      "accepts": [
+        {
+          "field": "member_id",
+          "label": "Member number",
+          "why": "to match the account",
+          "sensitivity": "identifier",
+          "required": true
+        },
+        {
+          "field": "prescription_id",
+          "label": "Prescription number",
+          "why": "to find the prescription",
+          "sensitivity": "health",
+          "required": true
+        },
+        {
+          "field": "note",
+          "label": "Note for the pharmacist",
+          "why": "only if you write one",
+          "sensitivity": "personal",
+          "required": false
+        }
+      ],
+      "refuses": [
+        "medication",
+        "diagnosis",
+        "address",
+        "phone",
+        "full_name",
+        "birthdate"
+      ],
+      "request_text": "scrub"
+    },
+    "integrity": {
+      "alg": "sha256",
+      "value": "b58cd707dc9f65c8c0ba0d4b540ce27d23e65890cc4cbac68d24f3b808f0eed4"
+    },
+    "signature": {
+      "alg": "ecdsa-p256-sha256",
+      "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYyvLGUBNE1SPaV29zubi1mwMUOUpswa5FsI9qDPEjapZGGRUvOXRmKKndI7obK9hW4ldHgbodb+4Nebbg+dUCA==",
+      "value": "MEUCIQCleXSNpb0SZvcpLT2XA0Z7MFcQNn3vtpFj8caukCPHhAIgVp9qy7W4HURxCai8nq8vB4EQRDVki+kgCsJHIf1ynvQ="
+    }
+  }
+}

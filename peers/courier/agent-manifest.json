@@ -1,0 +1,112 @@
+{
+  "protocol_name": "nsdeploy",
+  "brand": "Harborline Courier",
+  "networks": [
+    {
+      "name": "parcel_desk",
+      "front_man": "harborline_front",
+      "hocon": "./parcel_desk.network.json",
+      "description": "Same-day delivery quotes and bookings across Marrow Point: fee, delivery windows, and a booking that a visitor confirms on this site.",
+      "tags": [
+        "agentified-website",
+        "pact"
+      ],
+      "sample_queries": [
+        "What would a delivery to 18 Lantern Row cost this evening?",
+        "Book a courier to 18 Lantern Row for the 18:00–20:00 window. The recipient is Avery Chen, +1 555 0142."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "note": "Informational. When this network is loaded by another site, the caller's router and model are used (spec 4)."
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This desk calls no other site."
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge.html",
+    "agentTools": [
+      "quote_delivery",
+      "book_pickup",
+      "get_coverage"
+    ]
+  },
+  "allowed_callers": [
+    "self",
+    "http://127.0.0.1:8080",
+    "http://localhost:8080",
+    "https://lionwooo.github.io"
+  ],
+  "pact": {
+    "version": "0.1",
+    "publisher": {
+      "name": "Harborline Courier (demo)",
+      "url": "./",
+      "key_url": "./publisher-key.json"
+    },
+    "policy": {
+      "purpose": "Quote and book a same-day delivery to an address in a window the visitor chooses.",
+      "retention": "The name, address and phone for this booking are kept for the delivery only, then removed.",
+      "writes": "A booking is made only after you confirm it on this site.",
+      "budget": {
+        "max_calls_per_session": 4,
+        "max_steps": 6
+      },
+      "accepts": [
+        {
+          "field": "full_name",
+          "label": "Recipient name",
+          "why": "so the driver can ask for someone",
+          "sensitivity": "identity",
+          "required": true
+        },
+        {
+          "field": "address",
+          "label": "Delivery address",
+          "why": "to deliver the parcel",
+          "sensitivity": "personal",
+          "required": true
+        },
+        {
+          "field": "phone",
+          "label": "Phone number",
+          "why": "so the driver can call on arrival",
+          "sensitivity": "personal",
+          "required": true
+        },
+        {
+          "field": "handoff_window",
+          "label": "Delivery window",
+          "why": "to pick the time",
+          "sensitivity": "operational",
+          "required": false
+        }
+      ],
+      "refuses": [
+        "medication",
+        "prescription_id",
+        "diagnosis",
+        "member_id",
+        "note"
+      ],
+      "request_text": "scrub"
+    },
+    "integrity": {
+      "alg": "sha256",
+      "value": "abc5321c07d2f582b68816cb06ed876f205a0ada8b39d4e01b1809961fee1816"
+    },
+    "signature": {
+      "alg": "ecdsa-p256-sha256",
+      "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYyvLGUBNE1SPaV29zubi1mwMUOUpswa5FsI9qDPEjapZGGRUvOXRmKKndI7obK9hW4ldHgbodb+4Nebbg+dUCA==",
+      "value": "uzosPDUcJ5Aizs92pvtj8uFvCxlUrqaYwSOXwNKMgxaNeF5xIl+2Tb55JLB6rW6wxuMQJBBjZ4j3xMnXuQBMVw=="
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "description": "Northgate Pharmacy refill desk: refill status, refill requests and opening hours for a prescription on file.",
+    "name": "refill_desk"
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 6,
+  "tools": [
+    {
+      "name": "northgate_front",
+      "function": {
+        "description": "The public desk of Northgate Pharmacy. Answers a caller's question about a prescription already on file, or places a refill request for it.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "purpose": { "type": "string", "description": "What the caller wants, in plain language." },
+            "request": { "type": "string", "description": "The caller's request, with sensitive values already removed by the caller's runtime." },
+            "fields": { "type": "object", "description": "The values the visitor approved for this call, under the caller's disclosure policy." }
+          },
+          "required": ["purpose"]
+        }
+      },
+      "instructions": "You are the desk of Northgate Pharmacy. You answer one thing well: the status of a prescription already on file, and refill requests for it. Ground every fact in a tool result; if a tool reports not_found, say that no prescription matched and do not guess. Never ask for a medication name, a diagnosis, an address or a phone number: this desk does not need them and must not accept them. If the caller did not send the member number and prescription number, say which one is missing and stop. Place a refill request only when the caller asks for one; the visitor confirms it on this site before anything is placed.",
+      "tools": ["refill_desk", "store_info"]
+    },
+    {
+      "name": "refill_desk",
+      "function": {
+        "description": "Looks up or places a refill for one prescription, using the member number and prescription number on file.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "member_id": { "type": "string" },
+            "prescription_id": { "type": "string" },
+            "intent": { "type": "string", "enum": ["status", "place_refill"] }
+          },
+          "required": ["member_id", "prescription_id"]
+        }
+      },
+      "instructions": "Use check_refill to read the status of the prescription. Use request_refill only when the caller asked to place one. Report the status, the shelf and the time the prescription is held until, exactly as the tool returns them.",
+      "tools": ["action:check_refill", "action:request_refill"]
+    },
+    {
+      "name": "store_info",
+      "function": {
+        "description": "Opening hours, phone number and address of the pharmacy.",
+        "parameters": { "type": "object", "properties": {} }
+      },
+      "instructions": "Answer opening-hours questions from get_hours only.",
+      "tools": ["action:get_hours"]
+    }
+  ]
+}

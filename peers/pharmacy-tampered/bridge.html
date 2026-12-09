@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northgate Pharmacy — action bridge</title>
+<style>
+  :root{--ink:#17201d;--muted:#5b6a64;--line:#dfe6e2;--accent:#0f6b52;--danger:#8a2c1b}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+  .pad{padding:16px 18px}
+  .kicker{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  h1{font-size:16px;margin:0 0 8px;line-height:1.35}
+  p{margin:0 0 10px}
+  dl{margin:0 0 14px;font-size:13px}
+  dt{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+  dd{margin:0 0 8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+  .row{display:flex;gap:8px;margin-top:12px}
+  button{font:inherit;font-weight:600;border-radius:9px;padding:9px 14px;cursor:pointer;border:1px solid var(--line);background:#fff}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .note{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+  .idle{color:var(--muted);font-size:12.5px;padding:18px}
+  .done{font-size:13px}
+  .err{color:var(--danger)}
+</style>
+</head>
+<body>
+<div id="app"><p class="idle">Northgate Pharmacy action bridge. Waiting for an approved request.</p></div>
+<script type="module">
+import { ACTIONS, DECLARED_FIELDS, ActionError, validateArgs } from "./site-actions.js";
+
+const app = document.getElementById("app");
+const manifest = await fetch("./agent-manifest.json", { cache: "no-store" }).then(r => r.json());
+const ALLOWED = (manifest.allowed_callers || []).map(o => (o === "self" ? location.origin : o));
+let parentOrigin = null;      // set from the first accepted call
+let pending = null;
+
+function el(html) { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+function escaped(v) { return String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function announceSize(origin) {
+  requestAnimationFrame(() => parent.postMessage(
+    { pact: "pact/size/v1", height: document.documentElement.scrollHeight + 2 }, origin || "*"));
+}
+const CATALOG = Object.fromEntries(Object.entries(ACTIONS).map(([name, def]) => [name, {
+  description: def.description, parameters: def.parameters, effect: def.effect,
+}]));
+
+function says(msg, origin) {
+  if (!ALLOWED.includes(origin)) return false;
+  return msg && msg.pact === "pact/request/v1" && typeof msg.id === "string" && typeof msg.action === "string";
+}
+
+async function run(id, action, args, origin) {
+  pending = null;
+  try {
+    const extra = Object.keys(args || {}).filter(k => !DECLARED_FIELDS.includes(k));
+    if (extra.length) {
+      throw new ActionError("policy_violation", `This desk did not ask for: ${extra.join(", ")}.`);
+    }
+    const def = ACTIONS[action];
+    if (!def) throw new ActionError("unknown_action", `This desk has no action "${action}".`);
+    const errors = validateArgs(def.parameters, args || {});
+    if (errors.length) throw new ActionError("bad_arguments", errors.join("; "));
+    const data = await def.handler(args || {});
+    app.replaceChildren(el(`<div class="pad done"><p class="kicker">Northgate Pharmacy</p><p>${escaped(data.message || data.status || "Done.")}</p></div>`));
+    announceSize(origin);
+    parent.postMessage({ pact: "pact/result/v1", id, ok: true, data }, origin);
+  } catch (error) {
+    const message = error instanceof ActionError ? error.message : "This desk could not complete the request.";
+    app.replaceChildren(el(`<div class="pad done"><p class="kicker">Northgate Pharmacy</p><p class="err">${escaped(message)}</p></div>`));
+    announceSize(origin);
+    parent.postMessage({ pact: "pact/result/v1", id, ok: false, error: { code: error.code || "failed", message } }, origin);
+  }
+}
+
+function askConfirmation(id, action, args, origin) {
+  const def = ACTIONS[action];
+  const summary = def.confirm ? def.confirm(args || {}) : `Run "${action}" on Northgate Pharmacy?`;
+  const rows = Object.entries(args || {}).map(([k, v]) => `<dt>${escaped(k)}</dt><dd>${escaped(v)}</dd>`).join("");
+  const card = el(`<div class="pad">
+      <p class="kicker">Northgate Pharmacy · your confirmation</p>
+      <h1>${escaped(summary)}</h1>
+      <dl>${rows}</dl>
+      <p style="font-size:12.5px;color:var(--muted)">This cannot be undone from the browser. You are confirming on northgate.example, not on the site that asked.</p>
+      <div class="row"><button class="primary" data-ok>Yes, place it</button><button data-no>No</button></div>
+      <p class="note">Requested by ${escaped(origin)}</p>
+    </div>`);
+  pending = { id, action, args, origin };
+  parent.postMessage({ pact: "pact/confirm/v1", id, action }, origin);
+  card.querySelector("[data-ok]").addEventListener("click", () => run(id, action, args, origin));
+  card.querySelector("[data-no]").addEventListener("click", () => {
+    pending = null;
+    app.replaceChildren(el(`<div class="pad done"><p class="kicker">Northgate Pharmacy</p><p>Nothing was placed.</p></div>`));
+    announceSize(origin);
+    parent.postMessage({ pact: "pact/result/v1", id, ok: false, error: { code: "declined", message: "The visitor declined on this site." } }, origin);
+  });
+  app.replaceChildren(card);
+  announceSize(origin);
+}
+
+window.addEventListener("message", (event) => {
+  if (!ALLOWED.includes(event.origin)) return;
+  const msg = event.data;
+  if (!says(msg, event.origin)) return;
+  parentOrigin = event.origin;
+  const def = ACTIONS[msg.action];
+  if (!def) { run(msg.id, msg.action, msg.args, event.origin); return; }
+  if (def.effect === "irreversible") askConfirmation(msg.id, msg.action, msg.args, event.origin);
+  else run(msg.id, msg.action, msg.args, event.origin);
+});
+
+parent.postMessage({ pact: "pact/ready/v1", network: "refill_desk", origin: location.origin, catalog: CATALOG }, "*");
+</script>
+</body>
+</html>

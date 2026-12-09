@@ -1,0 +1,7 @@
+{
+  "alg": "ecdsa-p256-sha256",
+  "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYyvLGUBNE1SPaV29zubi1mwMUOUpswa5FsI9qDPEjapZGGRUvOXRmKKndI7obK9hW4ldHgbodb+4Nebbg+dUCA==",
+  "fingerprint_sha256": "98d72929b2f3b7b4bd315ef37d503ea0d8c64d6c8b2355b59cb77c51de0d2bae",
+  "publisher": "Northgate Pharmacy (demo)",
+  "note": "Public key only. Compare it out of band if you care who published this network."
+}
