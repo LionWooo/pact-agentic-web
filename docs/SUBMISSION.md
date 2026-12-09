@@ -80,9 +80,10 @@ Written with an AI coding assistant under my direction; no AI runs inside the si
 
 ## Try it out
 
-- **Live site:** `<public URL>` *(after Pages is on)*
-- **Source:** `https://github.com/LionWooo/pact-agentic-web`
-- **Checks:** `<public URL>/tests/`
+- **Live site:** https://lionwooo.github.io/pact-agentic-web/ *(GitHub Pages: repository → Settings → Pages → Deploy from a branch → `main` / root)*
+- **Source:** https://github.com/LionWooo/pact-agentic-web
+- **Checks:** https://lionwooo.github.io/pact-agentic-web/tests/
+- **Two-origin demo:** `python3 serve.py --cross-origin` (desk :8080, pharmacy :8081, courier :8082) — the version in the recording
 - **Video:** `<YouTube link, public, under 2 minutes, your own voice>`
 - **Screenshots:** `assets/01-consent.png`, `assets/03-desk-answers.png`, `assets/05-peer-confirmation.png`, `assets/09-tampered.png`, `assets/10-receipts.png`
 
