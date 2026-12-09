@@ -43,9 +43,7 @@
     "self",
     "http://127.0.0.1:8080",
     "http://localhost:8080",
-    "https://lionwooo.github.io",
-    "https://raw.githack.com",
-    "https://cdn.jsdelivr.net"
+    "https://lionwooo.github.io"
   ],
   "pact": {
     "version": "0.1",

@@ -55,6 +55,17 @@ The sites are fictional; no real pharmacy, courier, patient or payment is involv
 
 ---
 
+## Live demo
+
+The site is published from this repository by GitHub Pages:
+
+- **Desk:** https://lionwooo.github.io/pact-agentic-web/
+- **Checks:** https://lionwooo.github.io/pact-agentic-web/tests/
+- **Pharmacy site:** https://lionwooo.github.io/pact-agentic-web/peers/pharmacy/
+- **Courier site:** https://lionwooo.github.io/pact-agentic-web/peers/courier/
+
+A GitHub Pages project site serves everything from one origin, so the peers there share the desk's origin. The two-origin version — the one where CORS, `allowed_peers` and the cross-origin bridge frames are actually load-bearing — runs with `python3 serve.py --cross-origin`, and that is the version in the recording.
+
 ## Try it
 
 ```bash
