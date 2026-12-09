@@ -23,6 +23,10 @@ Pact makes that boundary explicit and enforceable in the browser:
 
 ![Consent sheet](assets/01-consent.png)
 
+And when the network it downloaded is not the one that was signed, there is no consent sheet at all — the call is refused before anything is sent:
+
+![A tampered peer is refused](assets/14-refused.png)
+
 ---
 
 ## What is in the box
