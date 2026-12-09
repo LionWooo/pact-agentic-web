@@ -105,7 +105,7 @@ and no text is presented as a person’s quote.
 - **Source:** https://github.com/LionWooo/pact-agentic-web
 - **Checks:** https://lionwooo.github.io/pact-agentic-web/tests/
 - **Two-origin demo:** `python3 serve.py --cross-origin` (desk :8080, pharmacy :8081, courier :8082) — the version in the recording
-- **Video:** `<YouTube link, public, under 2 minutes, your own voice>` — `assets/pact-demo-final.mp4` (59.6 s) currently carries an AI voice (edge-tts). The rules say the video “must include the Entrant explaining the Project”, so record your own voice over `../_video_build/pact-demo-subtitle-only-silent.mp4` (same timing, captions burned in) before uploading. The .srt is beside the current file.
+- **Video:** `<YouTube link, public, under 2 minutes, your own voice>` — `assets/pact-demo-final.mp4` (59.6 s) currently carries an AI voice (edge-tts). The rules say the video “must include the Entrant explaining the Project”, so record your own voice over `work/contest/_video_build/pact-demo-subtitle-only-silent.mp4` (same timing, captions burned in) before uploading. The .srt is beside the current file.
 - **Screenshots:** `assets/01-consent.png`, `assets/03-desk-answers.png`, `assets/05-peer-confirmation.png`, `assets/09-tampered.png`, `assets/10-receipts.png`
 
 ## How this answers the four judging criteria
