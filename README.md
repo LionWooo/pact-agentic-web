@@ -64,6 +64,8 @@ The site is published from this repository by GitHub Pages:
 - **Pharmacy site:** https://lionwooo.github.io/pact-agentic-web/peers/pharmacy/
 - **Courier site:** https://lionwooo.github.io/pact-agentic-web/peers/courier/
 
+Verified on the published site: consent sheet with the verified-publisher badge, both peer answers (the courier's block reads *Not sent: Member number, Prescription number*), four receipts with an intact chain, a verified trust card with key pinning, the tampered copy caught, and zero console errors.
+
 A GitHub Pages project site serves everything from one origin, so the peers there share the desk's origin. The two-origin version — the one where CORS, `allowed_peers` and the cross-origin bridge frames are actually load-bearing — runs with `python3 serve.py --cross-origin`, and that is the version in the recording.
 
 ## Try it
