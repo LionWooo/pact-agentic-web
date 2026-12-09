@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "networks": {
+    "pact_desk": {
+      "refill_desk": {
+        "url": "./peers/pharmacy/refill_desk",
+        "label": "Northgate Pharmacy",
+        "description": "Refill status for a prescription on file, refill requests, and opening hours. Ask it when the visitor asks about a prescription, a refill, or a pharmacy pickup.",
+        "keywords": ["refill", "prescription", "pharmacy", "pickup", "medication", "ready"]
+      },
+      "parcel_desk": {
+        "url": "./peers/courier/parcel_desk",
+        "label": "Harborline Courier",
+        "description": "Same-day delivery quotes and courier bookings to an address, with delivery windows. Ask it when the visitor wants something brought to them or delivered.",
+        "keywords": ["delivery", "courier", "bring", "deliver", "driver", "window", "evening"]
+      }
+    }
+  }
+}

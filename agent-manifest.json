@@ -1,0 +1,79 @@
+{
+  "protocol_name": "nsdeploy",
+  "brand": "Pact Desk",
+  "networks": [
+    {
+      "name": "pact_desk",
+      "front_man": "desk_agent",
+      "hocon": "./pact_desk.network.json",
+      "description": "The visitor's own desk: keeps their details, asks a peer site's agent only for what the visitor approved, and keeps the receipt.",
+      "tags": [
+        "agentified-website",
+        "pact",
+        "consent"
+      ],
+      "sample_queries": [
+        "Is my refill RX-88213 ready, and can someone bring it this evening?",
+        "Please order a refill for RX-88213.",
+        "Book the Today 18:00–20:00 delivery window."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "note": "No publisher-funded router: the visitor brings a key, or runs the demo planner."
+  },
+  "allowed_peers": [
+    "self",
+    "http://127.0.0.1:8081",
+    "http://127.0.0.1:8082",
+    "http://localhost:8081",
+    "http://localhost:8082",
+    "https://cdn.jsdelivr.net"
+  ],
+  "peer_policy": {
+    "mode": "listed",
+    "deny_origins": [],
+    "note": "Only the desks in allowed_peers, and only after the visitor approves the exact fields."
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "preview_disclosure"
+    ]
+  },
+  "allowed_callers": [
+    "self"
+  ],
+  "pact": {
+    "version": "0.1",
+    "publisher": {
+      "name": "Pact (open source)",
+      "url": "./"
+    },
+    "policy": {
+      "purpose": "Hold the visitor's details in their own browser and route one request at a time to a desk they approve.",
+      "retention": "Details stay in this browser's storage. They are sent only as approved, field by field.",
+      "writes": "This desk never writes to another site without the visitor confirming on that site.",
+      "budget": {
+        "max_calls_per_session": 8,
+        "max_steps": 8
+      },
+      "accepts": [],
+      "refuses": [],
+      "request_text": "scrub"
+    },
+    "integrity": {
+      "alg": "sha256",
+      "value": "8e39aa89efa21652128ea2201c1eedf3b7ecb403d900bcf0d594e2cb983eeee9"
+    },
+    "signature": {
+      "alg": "ecdsa-p256-sha256",
+      "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYyvLGUBNE1SPaV29zubi1mwMUOUpswa5FsI9qDPEjapZGGRUvOXRmKKndI7obK9hW4ldHgbodb+4Nebbg+dUCA==",
+      "value": "fOwcQoPgy1dYLM/I3HtmDR1s/LcY77jqTSYpBMSHP2PshhUojILNcQuif5E7Kmbh5vGgPKaX27oUWH1Dcv3CGg=="
+    }
+  }
+}

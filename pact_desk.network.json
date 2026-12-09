@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "description": "Pact Desk: the visitor's own agent site, which asks peer desks for one thing at a time under the visitor's disclosure policy.",
+    "name": "pact_desk"
+  },
+  "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
+  "max_steps": 8,
+  "tools": [
+    {
+      "name": "desk_agent",
+      "function": {
+        "description": "The visitor's desk. Reads their request, decides which published desk can answer it, and calls that desk only with the fields the visitor approved.",
+        "parameters": {
+          "type": "object",
+          "properties": { "request": { "type": "string", "description": "The visitor's request in plain language." } },
+          "required": ["request"]
+        }
+      },
+      "instructions": "You are Pact Desk, the page where one person keeps their details and decides which desk may read what. Read the request and use the published desks that can answer it: refill_desk for a prescription or refill, parcel_desk for a delivery. Ask one desk at a time, and ask only for what the request needs. The runtime, not you, decides which values are sent: it shows the visitor a consent sheet with the exact fields, and passes you approved_fields. Never promise an outcome before a tool result reports it. Never repeat a value that is not in approved_fields, and never ask the visitor for a value you already hold. If a desk reports that it needs something the visitor did not approve, say which field was missing and stop.",
+      "tools": ["disclosure_officer", "refill_desk", "parcel_desk"]
+    },
+    {
+      "name": "disclosure_officer",
+      "function": {
+        "description": "Explains what this desk would send to a given destination, before anything is sent: which of the visitor's fields go, which are withheld, and why.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "accepts": { "type": "array", "items": { "type": "string" }, "description": "Fields the destination declares it accepts." },
+            "refuses": { "type": "array", "items": { "type": "string" }, "description": "Fields the destination declares it refuses." }
+          },
+          "required": ["accepts"]
+        }
+      },
+      "instructions": "Use preview_disclosure and report its result in one short paragraph: what would be sent, what would be withheld, and the reason for the largest withholding. Do not send anything yourself.",
+      "tools": ["action:preview_disclosure"]
+    }
+  ]
+}

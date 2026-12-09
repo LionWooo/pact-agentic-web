@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pact — asking a site is a decision</title>
+<meta name="description" content="Pact is a consent layer for the open agentic web: agents cross between sites only with your approval, only the fields you allow, and always with a receipt.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>Pact</a>
+    <p class="tagline">Asking a site is a decision.</p>
+    <nav class="tabs" role="tablist">
+      <button class="tab is-on" data-view="desk" role="tab">Desk</button>
+      <button class="tab" data-view="sites" role="tab">Sites</button>
+      <button class="tab" data-view="receipts" role="tab">Receipts <span class="count" id="receipt-count">0</span></button>
+      <button class="tab" data-view="settings" role="tab">Settings</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ------------------------------------------------------------- desk --- -->
+  <section class="view" id="view-desk">
+    <div class="desk-grid">
+      <div class="col-chat">
+        <div class="thread" id="thread" aria-live="polite">
+          <article class="msg msg-intro">
+            <h1>One request. Two desks. Nothing you did not approve.</h1>
+            <p>Pact Desk keeps your details here, in this browser. When your request needs another site, the site's own agent runs here, asks for the fields it actually needs, and gets a receipt you can read.</p>
+            <p class="hint">Try: <em>“Is my refill RX-88213 ready, and can someone bring it this evening?”</em></p>
+          </article>
+        </div>
+
+        <form class="ask" id="ask-form" autocomplete="off">
+          <label class="sr-only" for="ask-input">Your request</label>
+          <textarea id="ask-input" rows="2" placeholder="Ask Pact Desk…"></textarea>
+          <div class="ask-row">
+            <div class="chips" id="suggestions">
+              <button type="button" class="chip" data-ask="Is my refill RX-88213 ready, and can someone bring it this evening?">refill + delivery</button>
+              <button type="button" class="chip" data-ask="My member number is NG-4471-22. Please order a refill for RX-88213.">order a refill</button>
+              <button type="button" class="chip" data-ask="Book the Today 18:00–20:00 delivery window.">book the 18:00 slot</button>
+            </div>
+            <button class="send" type="submit">Ask</button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="col-side">
+        <section class="panel" id="panel-run">
+          <h2>This request</h2>
+          <p class="panel-empty" id="run-empty">Nothing has left this page yet.</p>
+          <ol class="run-list" id="run-list"></ol>
+        </section>
+
+        <section class="panel">
+          <h2>Peer sites, live</h2>
+          <p class="micro">Each peer's own page answers here, on its own origin. A booking is confirmed there, not here.</p>
+          <div class="frames" id="frames"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>My details</h2>
+            <button class="link" type="button" id="reset-details">reset to demo</button>
+          </div>
+          <p class="micro">Held in this browser only. Pact never sends a field you leave out.</p>
+          <div class="fields" id="detail-fields"></div>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ sites --- -->
+  <section class="view hidden" id="view-sites">
+    <div class="wide">
+      <h1 class="page-title">What a site says about itself — and whether it is still true.</h1>
+      <p class="lede">A trust card is not a badge. It is the published declaration, the hash of the network file that arrived, the publisher's signature over both, and the key this browser saw last time.</p>
+      <form class="inspect" id="inspect-form" novalidate>
+        <label class="sr-only" for="inspect-url">Site or network URL</label>
+        <input id="inspect-url" type="text" inputmode="url" placeholder="https://example.org/refill_desk" value="./peers/pharmacy/refill_desk">
+        <button class="send" type="submit">Inspect</button>
+      </form>
+      <div class="quick">
+        <button class="chip" data-inspect="./peers/pharmacy/refill_desk">Northgate Pharmacy</button>
+        <button class="chip" data-inspect="./peers/courier/parcel_desk">Harborline Courier</button>
+        <button class="chip chip-warn" data-inspect="./peers/pharmacy-tampered/refill_desk">A tampered copy</button>
+      </div>
+      <div id="inspect-out" class="inspect-out"></div>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------------- receipts --- -->
+  <section class="view hidden" id="view-receipts">
+    <div class="wide">
+      <h1 class="page-title">Receipts</h1>
+      <p class="lede">Every consent decision and every call, kept in this browser, chained by hash. This is your copy — the sites do not hold it and cannot edit it.</p>
+      <div class="receipt-actions">
+        <button class="chip" id="verify-ledger">Verify the chain</button>
+        <button class="chip" id="export-ledger">Export JSON</button>
+        <button class="chip chip-warn" id="clear-ledger">Forget everything</button>
+        <span class="micro" id="ledger-status"></span>
+      </div>
+      <div id="receipts-out"></div>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------------- settings --- -->
+  <section class="view hidden" id="view-settings">
+    <div class="wide narrow">
+      <h1 class="page-title">How the desk thinks</h1>
+      <p class="lede">Consent, field policy and receipts work the same either way. What changes is who plans the calls: a deterministic planner, or a model you choose and pay for.</p>
+
+      <div class="card">
+        <h2 class="card-title">Planning</h2>
+        <div class="radio-row">
+          <label class="radio"><input type="radio" name="mode" value="demo" checked> <span><strong>Demo planner</strong> — no key, no model calls. Follows the published agent descriptions.</span></label>
+          <label class="radio"><input type="radio" name="mode" value="byok"> <span><strong>Model</strong> — your key, your router, your bill. The same network, planned by an LLM.</span></label>
+        </div>
+      </div>
+
+      <div class="card" id="model-card">
+        <h2 class="card-title">Model router</h2>
+        <div class="form-grid">
+          <label>Provider<select id="provider"></select></label>
+          <label>Base URL<input id="base-url" type="url" spellcheck="false"></label>
+          <label>Model<input id="model" type="text" spellcheck="false"></label>
+          <label>API key<input id="api-key" type="password" spellcheck="false" placeholder="stored in this browser only"></label>
+        </div>
+        <div class="row-actions">
+          <button class="send" id="save-model" type="button">Save</button>
+          <button class="link" id="clear-model" type="button">Forget the key</button>
+          <span class="micro" id="model-status"></span>
+        </div>
+        <p class="micro">The key is attached to requests to that router and nowhere else: never in a URL, a prompt, an action argument, a receipt, or a call to another site.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Demo data · no real pharmacy, courier, patient or payment.</span>
+  <span>Pact v0.1 · spec: Open Agentic Web MVP Profile 0.3</span>
+</footer>
+
+<div class="scrim hidden" id="consent-scrim" role="dialog" aria-modal="true" aria-labelledby="consent-title"></div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
