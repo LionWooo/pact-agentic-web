@@ -1,0 +1,84 @@
+1
+00:00:00,450 --> 00:00:02,398
+One request, two other sites.
+
+2
+00:00:03,850 --> 00:00:05,074
+Before anything leaves,
+
+3
+00:00:05,253 --> 00:00:07,881
+Pact shows the exact fields: a member number,
+
+4
+00:00:08,238 --> 00:00:10,751
+a prescription number. And what stays behind:
+
+5
+00:00:11,134 --> 00:00:14,575
+my name, my address, my phone, my medication.
+
+6
+00:00:15,264 --> 00:00:16,935
+The courier is a different site,
+
+7
+00:00:17,279 --> 00:00:20,367
+a different decision. It wants a name, an address,
+
+8
+00:00:20,546 --> 00:00:21,096
+a phone.
+
+9
+00:00:21,375 --> 00:00:23,591
+It declares it does not want my prescription.
+
+10
+00:00:24,278 --> 00:00:26,842
+Two answers, each from the other site's own agent.
+
+11
+00:00:27,213 --> 00:00:29,611
+Each one carries its receipt: what was sent,
+
+12
+00:00:29,993 --> 00:00:30,870
+and what was not.
+
+13
+00:00:31,564 --> 00:00:35,133
+Address, phone, window. No prescription.
+
+14
+00:00:35,826 --> 00:00:38,249
+Every site publishes what it wants, signed.
+
+15
+00:00:38,620 --> 00:00:40,725
+Pact checks the hash, the signature,
+
+16
+00:00:40,993 --> 00:00:42,508
+and the key it saw last time.
+
+17
+00:00:43,184 --> 00:00:45,799
+One instruction changed, and the signature fails.
+
+18
+00:00:46,170 --> 00:00:48,667
+The call is refused before anything is sent.
+
+19
+00:00:49,366 --> 00:00:52,501
+Receipts are mine, in my browser, chained by hash.
+
+20
+00:00:53,172 --> 00:00:55,991
+Pact, the consent layer for the open agentic web.
+
+21
+00:00:56,362 --> 00:00:58,132
+Asking a site is a decision.
+

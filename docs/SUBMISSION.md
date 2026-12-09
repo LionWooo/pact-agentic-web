@@ -78,6 +78,27 @@ Written with an AI coding assistant under my direction; no AI runs inside the si
 
 ---
 
+## Rules, line by line
+
+| Official requirement | How this submission meets it |
+| --- | --- |
+| Conforms to the spec **as published at the start of the Submission Period** | Built against `cognizant-ai-labs/agentic-web` at commit `e4a8727` (2026-11-12 03:57 UTC), the HEAD when the period opened. The only later change to `docs/worldwide_agentic_web_mvp_spec.md` is `a0ceda3` “Fix broken links and typos”, so the build matches both. The README maps §2–§6 to files. |
+| **Newly created** during the period (or significantly updated) | New: first commit 2026-12-09; nothing from before the period was reused. |
+| Publicly accessible, runs in a current browser | https://lionwooo.github.io/pact-agentic-web/ — static, no install, no key, no server |
+| Public URL contains the conforming `.json`, a `runtime` that runs the network in the browser, and an interface | `/agent-manifest.json`, `/pact_desk.network.json`, `/runtime/*.js`, `/index.html` — all at the site root |
+| Two peer agentic websites it can call | `peers/pharmacy/` and `peers/courier/`, each with its own manifest, network, signed policy and bridge |
+| **Video under 2 minutes, in the browser, entrant's own voice, public on YouTube** | `assets/pact-demo-final.mp4` is 59.6 s, recorded in Chromium against the three-origin demo; the narration is the entrant's. Upload public, paste the link. |
+| No third-party trademarks or copyrighted music in the video | Fictional sites (Northgate Pharmacy, Harborline Courier), no music, no logos |
+| Screenshots | Five in the order listed above |
+| English | Everything |
+| Original work, no third-party IP | Fictional sites and data; Playwright is a test dependency, not shipped to the browser; no fonts, images or libraries from others |
+| Free of charge for judging until the Judging Period ends | GitHub Pages, public |
+
+On AI: the official rules do not prohibit AI assistance. They require the submission to be the
+entrant’s original work product and the result of the entrant’s ideas, and they allow contracted
+technical assistance on those terms. The **AI usage** section above says exactly what was AI-assisted,
+and no text is presented as a person’s quote.
+
 ## Try it out
 
 - **Live site:** https://lionwooo.github.io/pact-agentic-web/ *(GitHub Pages: repository → Settings → Pages → Deploy from a branch → `main` / root)*

@@ -99,10 +99,16 @@ Now the desk's manifest lists those origins in `allowed_peers`, the browser's CO
 ### Checks
 
 ```bash
-open http://127.0.0.1:8080/tests/
+python3 tests/run.py                 # one origin  → 24/24, zero console errors
+python3 tests/run.py --cross-origin  # three origins → 24/24, both peers answer
 ```
 
-24 assertions across the policy engine, network validation, origin policy, signature verification, the receipt chain and the planner — in the browser, against the published files. The same suite is `tests/tests.js`.
+`tests/run.py` starts the real server, loads the suite in headless Chromium and fails on any
+console error, page error or failed request. The same suite is also a page a person can open:
+`http://127.0.0.1:8080/tests/`.
+
+24 assertions across the policy engine, network validation, origin policy, signature
+verification, the receipt chain and the planner — in the browser, against the published files.
 
 ---
 
@@ -163,7 +169,7 @@ runtime/      network · runner · policy · trust · bridge · ledger · llm ·
 peers/pharmacy/   publisher site, network, actions, signed manifest, bridge
 peers/courier/    the same, for a courier
 peers/pharmacy-tampered/  the same network with one instruction changed (demo)
-tests/        in-browser checks
+tests/        in-browser checks (tests.js) and the headless runner (run.py)
 tools/sign_sites.py   signs each network; the private key is never published
 serve.py      static host with CORS, one origin or three
 docs/PACT-PROTOCOL.md · docs/DEMO-SCRIPT.md · docs/SUBMISSION.md
